@@ -1,0 +1,82 @@
+# ==========================================
+# 统一依赖版本目录（Version Catalog）
+# 所有子模块用到的库版本号都在这里集中管理，升级维护只需改一处
+# ==========================================
+
+[versions]
+# Android 构建插件与 SDK 版本（适配本机已安装的 android-34）
+agp = "8.7.3"
+android-compileSdk = "34"
+android-minSdk = "26"
+android-targetSdk = "34"
+
+# Kotlin 与 Compose Multiplatform 跨平台界面框架
+kotlin = "2.1.0"
+compose-multiplatform = "1.7.3"
+
+# 异步协程与 JSON 序列化
+kotlinx-coroutines = "1.9.0"
+kotlinx-serialization = "1.7.3"
+
+# Android 原生组件库
+androidx-activityCompose = "1.9.3"
+androidx-exifinterface = "1.3.7"
+androidx-core-ktx = "1.13.1"
+androidx-lifecycle = "2.8.7"
+coil = "2.7.0"
+media3 = "1.4.1"
+
+# Windows 原生 DWM 深色标题栏调用（仅桌面端使用，不影响 Android APK 体积）
+jna = "5.15.0"
+
+# M4.2 PC <-> Android 联机协同通道（纯 Kotlin 协程 CIO 轻量引擎，零 Netty 重依赖）
+ktor = "3.0.3"
+
+[libraries]
+# 协程库（用于异步扫描文件夹、批量改时间不卡界面）
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+
+# JSON 序列化（用于后续 PC <-> Android 联机指令传输和撤销日志）
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+# Android 专用库：Compose 入口、图片 EXIF 读写、Lifecycle 与 Coil 极速缩略图引擎
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
+androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "androidx-exifinterface" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core-ktx" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
+coil-video = { module = "io.coil-kt:coil-video", version.ref = "coil" }
+coil-gif = { module = "io.coil-kt:coil-gif", version.ref = "coil" }
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-media3-ui = { module = "androidx.media3:media3-ui", version.ref = "media3" }
+
+# 单元测试
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+# Windows 原生 DWM 深色标题栏支持（仅 desktopApp 引入）
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
+
+# M4.2 Ktor 轻量联机引擎（Android 端 CIO Server + Desktop 端 CIO Client + WebSocket + JSON）
+ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
+ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }
+ktor-server-websockets = { module = "io.ktor:ktor-server-websockets", version.ref = "ktor" }
+ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-client-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 手机端应用清单（M3.1：极简大相册、超级外部选图器与系统权限适配）
+  权限说明：
+    1. MANAGE_EXTERNAL_STORAGE   : 所有文件访问权限（允许直接原地修改 /sdcard/DCIM 下的 4K 视频字节和 mtime）
+    2. ACCESS_MEDIA_LOCATION     : 允许读取照片/视频中的原始 GPS 地理坐标（防系统静默抹除经纬度）
+    3. READ_MEDIA_IMAGES/VIDEO   : Android 13+ 媒体库读取权限（用于只读降级浏览）
+    4. POST_NOTIFICATIONS        : Android 13+ 前台服务进度通知（为 M3.2 批量修复防杀后台预留）
+    5. INTERNET                  : 地图选点与后续 M4 PC <-> 手机联机协同
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:name=".android.ShioriDcimApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="Shiori DCIM"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <!-- 主工作台入口 -->
+        <activity
+            android:name=".android.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          系统外部超级选图器入口（专治 Telegram / 浏览器等 App 选原图锁 3 列无滑块痛点！）：
+          在外部应用点击「使用其它应用打开...」即可直接选择「Shiori DCIM」，
+          支持 3~8 列缩放、年份刻度快速滑块 + 浮动日期、相册自定义别名与原图多选直返！
+        -->
+        <activity
+            android:name=".android.MediaPickerActivity"
+            android:exported="true"
+            android:label="@string/picker_activity_label"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="vnd.android.cursor.dir/image" />
+                <data android:mimeType="vnd.android.cursor.dir/video" />
+            </intent-filter>
+        </activity>
+
+        <!-- M3.2 批量修复 / 时光机还原前台保活服务（带进度通知栏，防小米/国产 ROM 后台查杀） -->
+        <service
+            android:name=".android.engine.BatchRepairForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- M4.2 PC <-> Android Ktor 联机协同前台服务（USB adb forward + Wi-Fi 局域网遥控与直推） -->
+        <service
+            android:name=".android.engine.PhoneBridgeService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+</manifest>
