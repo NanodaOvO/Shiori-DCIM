@@ -36,22 +36,22 @@ replay_pid*.log
 *.pem
 signing.properties
 keystore.properties
-keystore/
+/keystore/
 .env
 .env.*
 
 # M0 测试样本、临时目录与导出预览图（含个人隐私媒体，切勿提交）
 m0_verify/samples/
 m0_verify/output/
-tmp/
-preview_*/
+/tmp/
+/preview_*/
 *.aae
 
-# 便携运行数据、外置二进制工具链与打包发行产物
-data/
-releases/
-tools/
-Shiori DCIM FILE/
+# 便携运行数据、外置二进制工具链与打包发行产物（严格锚定根目录，避免误伤源码中的 data/ 包！）
+/data/
+/releases/
+/tools/
+/Shiori DCIM FILE/
 desktopApp/src/main/resources/bin/
 *.zip
 *.apk
